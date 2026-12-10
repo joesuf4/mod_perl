@@ -384,6 +384,8 @@ MpAV **modperl_handler_lookup_handlers(modperl_config_dir_t *dcfg,
         avp = &dcfg->handlers_per_dir[idx];
         if (rcfg) {
             ravp = &rcfg->handlers_per_dir[idx];
+            if (!*ravp && idx == 8 && action == MP_HANDLER_ACTION_GET)
+                avp = ravp;
         }
         set_desc(per_dir);
         break;
